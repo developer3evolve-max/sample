@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2a1027">
+<title>For Mayavi — A Little Birthday Magic</title>
+<style>
+:root{--ink:#fff6f8;--muted:#e8cbd8;--pink:#ff8fb7;--rose:#f6b7c9;--wine:#2a1027;--plum:#48203f;--gold:#ffe0a6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 15% 10%,#71314f 0,transparent 36%),radial-gradient(ellipse at 85% 35%,#552447 0,transparent 38%),linear-gradient(145deg,#1d0d21,#35152f 55%,#170e20);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+button{font:inherit;cursor:pointer}.wrap{width:min(1100px,92vw);margin:auto}.nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;z-index:3;color:#ffeaf1;font:12px/1.2 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}.brand{display:flex;gap:10px;align-items:center}.brand span{color:var(--pink);font-size:18px}.nav a{color:#ffeaf1;text-decoration:none;margin-left:22px;opacity:.8}.hero{min-height:94vh;display:grid;place-items:center;text-align:center;padding:110px 20px 70px;position:relative}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc1d5}.hero h1{font-size:clamp(58px,11vw,118px);line-height:.92;font-weight:400;margin:22px 0 18px;letter-spacing:-.055em}.hero h1 em{color:#ffb6ce;font-weight:400}.hero p{font-size:clamp(16px,2vw,20px);color:#f2dbe4;max-width:540px;line-height:1.7;margin:0 auto 30px}.orb{position:absolute;border:1px solid #ffb9d344;border-radius:50%;width:clamp(230px,42vw,490px);aspect-ratio:1;box-shadow:0 0 100px #ff9fbe19,inset 0 0 70px #ff9fbe12;pointer-events:none}.orb:before,.orb:after{content:"";position:absolute;border:1px solid #ffb9d322;border-radius:50%;inset:9%}.orb:after{inset:19%}.hero-content{position:relative;z-index:1}.btn{border:1px solid #ffc3d7a8;color:#2c1027;background:linear-gradient(135deg,#ffd8e4,#f59fbe);border-radius:999px;padding:14px 24px;box-shadow:0 8px 28px #0003;transition:.2s;display:inline-flex;gap:10px;align-items:center;text-decoration:none}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px #0005}.btn.ghost{background:#ffffff0b;color:#ffeaf1;border-color:#ffffff55}.scroll{position:absolute;bottom:28px;font:10px Arial,sans-serif;letter-spacing:.25em;color:#e8cbd8a8}
+section{padding:85px 0;position:relative}.section-head{text-align:center;margin-bottom:38px}.kicker{font:10px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#ffabc8}.section-head h2{font-size:clamp(36px,6vw,58px);font-weight:400;margin:12px 0}.section-head p{color:var(--muted);line-height:1.7;max-width:550px;margin:auto;font-size:16px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.photo{min-height:310px;border:1px solid #ffffff24;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(145deg,#7c3c5b,#301a36);display:flex;align-items:center;justify-content:center;text-align:center;isolation:isolate}.photo:nth-child(2){background:linear-gradient(145deg,#57304f,#a04f6e)}.photo:nth-child(3){background:linear-gradient(145deg,#362044,#9a536f)}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}.photo:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#160b1dcc);z-index:-1}.photo .placeholder{padding:24px;color:#ffeaf1}.photo .placeholder b{display:block;font-size:26px;font-weight:400;margin:12px}.photo .placeholder small{font:11px Arial,sans-serif;letter-spacing:.1em;color:#f4cad8}.photo .caption{position:absolute;bottom:18px;left:18px;right:18px;text-align:left;font-size:18px;color:white;text-shadow:0 2px 12px #000}.photo input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;z-index:2}.hint{text-align:center;color:#d8b9c8;font:12px Arial,sans-serif;margin-top:16px}
+.letter-card{max-width:760px;margin:auto;padding:clamp(28px,6vw,58px);border:1px solid #ffcfdf44;border-radius:20px;background:linear-gradient(135deg,#fff9f00e,#fff1f10a);box-shadow:0 20px 70px #0002;position:relative}.letter-card:before{content:"✦";position:absolute;right:30px;top:24px;color:#ffbad0;font-size:25px}.letter-card h3{font-size:34px;font-weight:400;color:#ffd1df;margin:0 0 22px}.letter-card p{font-size:18px;line-height:1.95;color:#f5e2e9;margin:0 0 18px}.signature{font-style:italic;color:#ffc0d5!important;font-size:23px!important;margin-top:26px!important}
+.cake-area{display:flex;flex-direction:column;align-items:center;gap:24px}.cake{position:relative;width:250px;height:220px;margin-top:24px}.cake-base{position:absolute;bottom:0;left:15px;width:220px;height:92px;border-radius:12px 12px 20px 20px;background:linear-gradient(90deg,#d77b9d,#ffbfd0 48%,#c9678d);box-shadow:inset 0 -12px #a64c72,0 15px 30px #0004}.cake-base:before{content:"";position:absolute;top:0;left:0;right:0;height:25px;background:#ffe1e9;border-radius:12px 12px 50% 50%}.cake-top{position:absolute;bottom:78px;left:35px;width:180px;height:65px;border-radius:12px 12px 8px 8px;background:linear-gradient(90deg,#e99ab4,#ffe0e8 50%,#d982a0)}.cake-top:before{content:"";position:absolute;left:0;right:0;top:0;height:17px;background:#fff0f3;border-radius:50%}.drip{position:absolute;top:11px;left:35px;width:15px;height:28px;border-radius:0 0 10px 10px;background:#fff0f3;box-shadow:45px 5px #fff0f3,91px -1px #fff0f3,130px 6px #fff0f3}.candle{position:absolute;bottom:139px;left:118px;width:13px;height:52px;background:repeating-linear-gradient(135deg,#fff0f4 0 7px,#e88aa8 7px 13px);border-radius:4px;z-index:2}.flame{position:absolute;left:116px;bottom:187px;width:17px;height:25px;border-radius:50% 50% 45% 45%;background:radial-gradient(ellipse at 50% 70%,#fff9c7 0 20%,#ffc45c 45%,#ff6d4a 75%);filter:drop-shadow(0 0 12px #ffb54d);animation:flicker .8s infinite alternate;transform-origin:bottom}.flame.out{display:none}@keyframes flicker{to{transform:rotate(5deg) scale(.9);filter:drop-shadow(0 0 5px #ffb54d)}}.cake-message{color:#f6dce6;text-align:center;min-height:25px}.controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.final-card{max-width:720px;margin:auto;text-align:center;border:1px solid #ffbad044;border-radius:22px;padding:45px 25px;background:linear-gradient(145deg,#ffffff0d,#ffffff05)}.lock{font-size:36px;color:#ffc1d5}.final-card h3{font-size:clamp(30px,5vw,48px);font-weight:400;margin:16px 0}.reveal{display:none;margin:25px auto 0;max-width:500px;color:#f6dce6;font-size:19px;line-height:1.8;animation:appear .8s ease}.reveal.show{display:block}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+footer{text-align:center;padding:55px 20px 40px;color:#cba8b8;font:11px Arial,sans-serif;letter-spacing:.12em}.footer-heart{color:#ff9fbe;font-size:18px}.music-toggle{position:fixed;bottom:20px;right:20px;z-index:5;border:1px solid #ffffff55;background:#32182fdd;color:#ffeaf1;border-radius:999px;padding:12px 16px;backdrop-filter:blur(10px);font:12px Arial,sans-serif;box-shadow:0 8px 24px #0004}.music-toggle span{color:#ffb5ce;margin-right:7px}.spark{position:fixed;pointer-events:none;z-index:10;font-size:18px;animation:floatup 1.8s ease-out forwards}@keyframes floatup{to{transform:translate(var(--dx),-130px) rotate(40deg);opacity:0}}
+@media(max-width:700px){.nav{padding:18px 5vw}.nav a{margin-left:12px;font-size:10px}.nav .links a:nth-child(2){display:none}.hero{min-height:88vh}.gallery{grid-template-columns:1fr;max-width:430px;margin:auto}.photo{min-height:340px}section{padding:65px 0}.letter-card p{font-size:16px}.music-toggle{bottom:12px;right:12px}}
+
+/* BUBU & DUDU-INSPIRED CUTE PASTEL THEME */
+:root{--ink:#684b56;--muted:#9b7a86;--pink:#f4a9bd;--rose:#f7c9d5;--wine:#fff5f1;--plum:#f8e6e2;--gold:#f4cf8d}
+body{color:#684b56;background:linear-gradient(180deg,#fff9f5 0%,#fff0f3 48%,#eff8ef 100%);font-family:'Trebuchet MS',Arial,sans-serif}
+body:before{opacity:.45;background-image:radial-gradient(#eab6c5 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
+.nav{color:#80616d;background:#fff9f5cc;backdrop-filter:blur(12px);border-bottom:1px solid #f2dce2}
+.brand span{color:#e88da8}.nav a{color:#80616d}
+.hero{min-height:96vh;background:radial-gradient(ellipse at 50% 72%,#f9dbe3 0,transparent 48%)}
+.eyebrow,.kicker{color:#d47e99}.hero h1{color:#74545f}.hero h1 em{color:#e58ba7}
+.hero p,.section-head p{color:#927582}.orb{border-color:#e9aebe66;box-shadow:0 0 90px #efb9ca35,inset 0 0 70px #efb9ca24}
+.orb:before,.orb:after{border-color:#e9aebe55}
+.btn{color:#684b56;background:linear-gradient(135deg,#ffe2e9,#f6b7c9);border:1px solid #e9a6b9;box-shadow:0 8px 24px #c98fa322;font-family:'Trebuchet MS',Arial,sans-serif;font-weight:700}
+.btn.ghost{background:#ffffffa8;color:#8a6875;border-color:#e8cbd5}
+.scroll{color:#b58e9c}
+section{padding:82px 0}
+.section-head h2{color:#785765}
+.gallery{gap:18px}.photo{border:2px solid #fff;border-radius:25px;box-shadow:0 12px 28px #d5a7b51f;background:linear-gradient(145deg,#f8dce5,#f5c6d2)}
+.photo:nth-child(2){background:linear-gradient(145deg,#e7f0e4,#cfe4d1)}
+.photo:nth-child(3){background:linear-gradient(145deg,#f8e8d5,#f1d2bc)}
+.photo:after{background:linear-gradient(transparent,#6b485344)}
+.photo .placeholder{color:#805f6c}.photo .placeholder small{color:#b17e90}
+.photo .caption{color:#fff;text-shadow:0 2px 12px #614451}
+.hint{color:#a88b96}
+.letter-card{border:2px solid #fff;background:#fffaf7e8;box-shadow:0 18px 55px #d7a8b522;border-radius:28px}
+.letter-card:before{content:"♡";color:#e99bb1}
+.letter-card h3{color:#d47e99}.letter-card p{color:#826875}.signature{color:#d47e99!important}
+.cake-message{color:#98717f}
+.cake-base{background:linear-gradient(90deg,#e99ab4,#ffd8e2 48%,#e58ba7);box-shadow:inset 0 -12px #cf7896,0 15px 30px #a9798c22}
+.cake-top{background:linear-gradient(90deg,#f3b6c9,#fff0f3 50%,#ed9db7)}
+.cake-top:before,.drip{background:#fff5f6}.drip{box-shadow:45px 5px #fff5f6,91px -1px #fff5f6,130px 6px #fff5f6}
+.final-card{border:2px solid #fff;background:#fffaf7e8;box-shadow:0 18px 55px #d7a8b522;border-radius:28px}
+.lock{color:#e88da8}.final-card h3{color:#805f6c}.final-card p{color:#a18490!important}.reveal{color:#80616d}
+footer{color:#ad8997}.footer-heart{color:#e88da8}
+.music-toggle{background:#fffaf2ee;color:#80616d;border:1px solid #edc8d4;box-shadow:0 8px 24px #b887992b}.music-toggle span{color:#d47e99}
+.spark{filter:drop-shadow(0 2px 3px #e9a7bc55)}
+/* Cute bear duo made from CSS shapes, so no external images are required. */
+.bear-pair{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:26px auto 30px;height:150px;position:relative;z-index:2}
+.bear{width:105px;height:100px;position:relative;border-radius:48% 48% 43% 43%;box-shadow:inset -8px -8px 0 #00000008,0 12px 22px #b98c9b22}
+.bear:before,.bear:after{content:"";position:absolute;width:36px;height:36px;border-radius:50%;top:-12px;background:inherit;z-index:-1}
+.bear:before{left:5px}.bear:after{right:5px}
+.bear.white{background:#fffdf9;border:1px solid #eadfe0}
+.bear.panda{background:#fffdf9;border:1px solid #eadfe0}
+.bear .eye{position:absolute;top:40px;width:6px;height:8px;border-radius:50%;background:#57464c}
+.bear .eye.left{left:34px}.bear .eye.right{right:34px}
+.bear .blush{position:absolute;top:53px;width:18px;height:10px;border-radius:50%;background:#f5b2c0;opacity:.8}
+.bear .blush.left{left:17px}.bear .blush.right{right:17px}
+.bear .nose{position:absolute;top:53px;left:48px;width:9px;height:6px;border-radius:50%;background:#70545d}
+.bear.panda:before,.bear.panda:after{background:#4b4148}
+.bear.panda .patch{position:absolute;top:30px;width:26px;height:32px;border-radius:50%;background:#51464d}
+.bear.panda .patch.left{left:20px;transform:rotate(25deg)}.bear.panda .patch.right{right:20px;transform:rotate(-25deg)}
+.bear.panda .eye{z-index:1;top:42px;width:5px;height:6px;background:#fff}
+.bear .mouth{position:absolute;top:61px;left:48px;width:10px;height:7px;border-bottom:1.5px solid #70545d;border-radius:50%}
+.bear-heart{font-size:27px;color:#e88da8;align-self:center;animation:heartbeat 1.3s infinite}
+@keyframes heartbeat{50%{transform:scale(1.22)}}
+.bear-sticker{position:absolute;right:7%;top:24%;font-size:27px;opacity:.8;animation:bob 3s ease-in-out infinite}
+.bear-sticker.left{left:7%;right:auto;top:65%;animation-delay:.7s}
+@keyframes bob{50%{transform:translateY(-12px) rotate(8deg)}}
+.hero .bear-pair{margin-top:30px}
+@media(max-width:700px){.nav{padding:16px 5vw}.nav a{font-size:10px}.hero{min-height:92vh}.bear-pair{transform:scale(.85);margin:10px auto 20px}.gallery{grid-template-columns:1fr;max-width:430px;margin:auto}.photo{min-height:320px}.letter-card p{font-size:16px}.music-toggle{bottom:12px;right:12px}.bear-sticker{font-size:21px}}
+
+
+.featured-bubu{width:min(390px,76vw);margin:20px auto 18px;border:5px solid #fff;border-radius:28px;overflow:hidden;box-shadow:0 16px 38px #c98fa333;transform:rotate(-1deg);position:relative;z-index:2}
+.featured-bubu img{display:block;width:100%;height:auto}
+.hero h1{margin-top:10px}
+@media(max-width:700px){.featured-bubu{width:min(310px,78vw);margin:14px auto 12px;border-width:4px;border-radius:22px}}
+
+</style>
+</head>
+<body>
+<nav class="nav"><div class="brand"><span>✦</span> BUBU & DUDU VIBES</div><div class="links"><a href="#memories">Memories</a><a href="#letter">A letter</a><a href="#wish">Make a wish</a></div></nav>
+<header class="hero">
+  <div class="orb"></div><div class="bear-sticker">♡</div><div class="bear-sticker left">✿</div><div class="hero-content wrap">
+    <div class="eyebrow">A little something, made with love</div>
+    <div class="featured-bubu">
+      <img src="images/bubu-dudu-flower.png" alt="Bubu giving Dudu a bouquet of roses, surrounded by hearts">
+    </div>
+    <div class="bear-pair" aria-label="A cute bear and panda couple">
+      <div class="bear white"><i class="eye left"></i><i class="eye right"></i><i class="blush left"></i><i class="blush right"></i><i class="nose"></i><i class="mouth"></i></div>
+      <div class="bear-heart">♥</div>
+      <div class="bear panda"><i class="patch left"></i><i class="patch right"></i><i class="eye left"></i><i class="eye right"></i><i class="blush left"></i><i class="blush right"></i><i class="nose"></i><i class="mouth"></i></div>
+    </div>
+    <h1>Happy Birthday,<br><em>Mayavi.</em></h1>
+    <p>Today the world gets to celebrate someone who makes it a little more beautiful. This little corner of the internet is just for you.</p>
+    <a class="btn" href="#memories">Open your surprise <span>♡</span></a>
+  </div><div class="scroll">SCROLL TO UNWRAP THE MAGIC ↓</div>
+</header>
+<main>
+<section id="memories"><div class="wrap">
+  <div class="section-head"><div class="kicker">Little moments, big feelings</div><h2>Our little world</h2><p>Some moments deserve their own little frame. Tap a card to add a favourite photo from your device.</p></div>
+  <div class="gallery">
+    <label class="photo"><input type="file" accept="image/*" aria-label="Choose first memory photo" onchange="loadPhoto(event,0)"><div class="placeholder"><div style="font-size:34px">♡</div><b>That first smile</b><small>ADD A PHOTO</small></div><div class="caption">The moments that stay with us</div></label>
+    <label class="photo"><input type="file" accept="image/*" aria-label="Choose second memory photo" onchange="loadPhoto(event,1)"><div class="placeholder"><div style="font-size:34px">✧</div><b>Our little adventures</b><small>ADD A PHOTO</small></div><div class="caption">Every adventure is better together</div></label>
+    <label class="photo"><input type="file" accept="image/*" aria-label="Choose third memory photo" onchange="loadPhoto(event,2)"><div class="placeholder"><div style="font-size:34px">❀</div><b>A favourite day</b><small>ADD A PHOTO</small></div><div class="caption">A thousand reasons to smile</div></label>
+  </div><div class="hint">Your selected photos stay in this browser session and are not uploaded anywhere.</div>
+</div></section>
+<section id="letter"><div class="wrap"><div class="section-head"><div class="kicker">From the heart</div><h2>A little love letter</h2></div>
+  <article class="letter-card"><h3>My dearest Mayavi,</h3>
+    <p>Happy birthday to the person who makes ordinary days feel special. I hope today brings you the same warmth, joy and happiness that you bring into the lives of the people lucky enough to know you.</p>
+    <p>May this new year of your life be filled with beautiful surprises, brave dreams, peaceful moments and countless reasons to smile. Keep being wonderfully you — that is your greatest magic.</p>
+    <p>And wherever life takes us, I hope you always remember how loved, appreciated and special you are.</p>
+    <p class="signature">With all my love, always. ♡</p>
+  </article>
+</div></section>
+<section id="wish"><div class="wrap"><div class="section-head"><div class="kicker">Make a wish</div><h2>A cake just for you</h2><p>Take a breath, close your eyes, and make a birthday wish. When you're ready, blow out your candle.</p></div>
+  <div class="cake-area"><div class="cake"><div class="cake-base"></div><div class="cake-top"><div class="drip"></div></div><div class="candle"></div><div class="flame" id="flame"></div></div>
+  <div class="cake-message" id="cakeMessage">One little cake, a million wishes 🧸</div>
+  <div class="controls"><button class="btn" id="blowBtn" onclick="blowCandle()">Blow out the candle ✨</button><button class="btn ghost" onclick="relight()">Light it again</button></div>
+  </div>
+</div></section>
+<section id="secret"><div class="wrap"><div class="section-head"><div class="kicker">One last thing...</div><h2>There's more</h2><p>The sweetest part was saved for last.</p></div>
+  <div class="final-card"><div class="lock" id="lock">♡</div><h3 id="finalTitle">A little secret for you</h3><p style="color:#e8cbd8;line-height:1.7">Tap below when you're ready to see your final surprise.</p><button class="btn" id="revealBtn" onclick="revealSurprise()">Reveal my surprise ♡</button>
+    <div class="reveal" id="revealText">If I could give you one thing, it would be the ability to see yourself through my eyes — then you would know just how extraordinary you are. Happy birthday, Mayavi. Here's to more laughter, more memories, and more beautiful chapters together. ❤️<br><br><span style="font-size:30px">I choose you. Today and every day.</span></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="footer-heart">♡</div><p>MADE WITH LOVE & BEAR HUGS, JUST FOR MAYAVI</p><p style="letter-spacing:0;text-transform:none;font:italic 14px Georgia,serif">Some people make the world feel like a softer place.</p></footer>
+<button class="music-toggle" id="musicBtn" onclick="toggleMusic()"><span>♫</span> Play a little music</button>
+<script>
+function loadPhoto(event,index){const file=event.target.files&&event.target.files[0];if(!file)return;const card=event.target.closest('.photo');let img=card.querySelector('img');if(!img){img=document.createElement('img');card.prepend(img)}const url=URL.createObjectURL(file);img.src=url;const placeholder=card.querySelector('.placeholder');if(placeholder)placeholder.style.display='none'}
+function floatHearts(count=22){const symbols=['♡','✦','♥','✧'];for(let i=0;i<count;i++){const s=document.createElement('span');s.className='spark';s.textContent=symbols[Math.floor(Math.random()*symbols.length)];s.style.left=(8+Math.random()*84)+'vw';s.style.top=(55+Math.random()*35)+'vh';s.style.color=['#ffb7ce','#ffe0a6','#fff0f5'][i%3];s.style.setProperty('--dx',(Math.random()*150-75)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1900)}}
+function blowCandle(){document.getElementById('flame').classList.add('out');document.getElementById('cakeMessage').textContent='Your wish is on its way to the stars. ✨';document.getElementById('blowBtn').textContent='Wish made! ♡';floatHearts(35)}
+function relight(){document.getElementById('flame').classList.remove('out');document.getElementById('cakeMessage').textContent='A fresh little flame for another wish ✨';document.getElementById('blowBtn').textContent='Blow out the candle ✨'}
+function revealSurprise(){document.getElementById('revealText').classList.add('show');document.getElementById('lock').textContent='💗';document.getElementById('finalTitle').textContent='You are my favourite person.';document.getElementById('revealBtn').style.display='none';floatHearts(50)}
+// A tiny original melody generated locally with Web Audio; no external track or download required.
+let audioCtx=null,playing=false,melodyTimer=null,noteIndex=0;
+const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,783.99,659.25,587.33,523.25,392];
+function playNote(freq){if(!audioCtx)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.065,audioCtx.currentTime+.04);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.48);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.5)}
+function toggleMusic(){const btn=document.getElementById('musicBtn');if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();if(playing){clearInterval(melodyTimer);playing=false;btn.innerHTML='<span>♫</span> Play a little music'}else{playing=true;btn.innerHTML='<span>♫</span> Pause music';playNote(notes[noteIndex%notes.length]);noteIndex++;melodyTimer=setInterval(()=>{if(playing){playNote(notes[noteIndex%notes.length]);noteIndex++}},520)}}
+</script>
+</body></html>
