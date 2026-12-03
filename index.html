@@ -83,7 +83,24 @@ footer{color:#ad8997}.footer-heart{color:#e88da8}
 .hero h1{margin-top:10px}
 @media(max-width:700px){.featured-bubu{width:min(310px,78vw);margin:14px auto 12px;border-width:4px;border-radius:22px}}
 
-</style>
+
+/* Click-to-open memory photo pop-up */
+.photo{padding:0;width:100%;font:inherit;text-align:left;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.photo:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 18px 38px #d5a7b555}
+.photo img{z-index:0;transition:transform .5s}
+.photo:hover img{transform:scale(1.06)}
+.photo:after{z-index:1}
+.photo .caption{z-index:2}
+.photo-hint{position:absolute;z-index:2;top:16px;right:16px;padding:8px 11px;border-radius:999px;background:#fffaf0df;color:#946c7b;font:10px Arial,sans-serif;letter-spacing:.12em}
+.memory-modal{position:fixed;inset:0;z-index:30;background:#4d344bd9;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:22px}
+.memory-modal.open{display:flex;animation:modalFade .25s ease}
+.memory-modal-card{position:relative;width:min(780px,94vw);max-height:88vh;padding:12px;border:3px solid #fff;border-radius:28px;background:#fff8f5;box-shadow:0 25px 90px #38203366;animation:popIn .42s cubic-bezier(.2,1.5,.5,1)}
+.memory-modal-card img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;object-fit:contain;margin:auto;border-radius:18px}
+.memory-modal-caption{text-align:center;color:#936d7b;padding:13px 8px 5px;font-size:17px}
+.memory-close{position:absolute;right:-12px;top:-14px;width:42px;height:42px;border:2px solid white;border-radius:50%;background:#f3b6c8;color:#704c5b;font-size:24px;box-shadow:0 5px 18px #0002;z-index:2}
+@keyframes modalFade{from{opacity:0}to{opacity:1}}
+@keyframes popIn{0%{opacity:0;transform:scale(.72) rotate(-4deg)}75%{transform:scale(1.035) rotate(1deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+\n</style>
 </head>
 <body>
 <nav class="nav"><div class="brand"><span>✦</span> BUBU & DUDU VIBES</div><div class="links"><a href="#memories">Memories</a><a href="#letter">A letter</a><a href="#wish">Make a wish</a></div></nav>
@@ -107,10 +124,22 @@ footer{color:#ad8997}.footer-heart{color:#e88da8}
 <section id="memories"><div class="wrap">
   <div class="section-head"><div class="kicker">Little moments, big feelings</div><h2>Our little world</h2><p>Some moments deserve their own little frame. Tap a card to add a favourite photo from your device.</p></div>
   <div class="gallery">
-    <label class="photo"><input type="file" accept="image/*" aria-label="Choose first memory photo" onchange="loadPhoto(event,0)"><div class="placeholder"><div style="font-size:34px">♡</div><b>That first smile</b><small>ADD A PHOTO</small></div><div class="caption">The moments that stay with us</div></label>
-    <label class="photo"><input type="file" accept="image/*" aria-label="Choose second memory photo" onchange="loadPhoto(event,1)"><div class="placeholder"><div style="font-size:34px">✧</div><b>Our little adventures</b><small>ADD A PHOTO</small></div><div class="caption">Every adventure is better together</div></label>
-    <label class="photo"><input type="file" accept="image/*" aria-label="Choose third memory photo" onchange="loadPhoto(event,2)"><div class="placeholder"><div style="font-size:34px">❀</div><b>A favourite day</b><small>ADD A PHOTO</small></div><div class="caption">A thousand reasons to smile</div></label>
-  </div><div class="hint">Your selected photos stay in this browser session and are not uploaded anywhere.</div>
+    <button class="photo" type="button" onclick="openMemory(0)" aria-label="Open memory photo one">
+      <img src="images/memory-1.png" alt="Sample memory photo one">
+      <span class="caption">The moments that stay with us ♡</span>
+      <span class="photo-hint">TAP TO OPEN ✨</span>
+    </button>
+    <button class="photo" type="button" onclick="openMemory(1)" aria-label="Open memory photo two">
+      <img src="images/memory-2.png" alt="Sample memory photo two">
+      <span class="caption">Every adventure is better together ✧</span>
+      <span class="photo-hint">TAP TO OPEN ✨</span>
+    </button>
+    <button class="photo" type="button" onclick="openMemory(2)" aria-label="Open memory photo three">
+      <img src="images/memory-3.png" alt="Sample memory photo three">
+      <span class="caption">A thousand reasons to smile ❀</span>
+      <span class="photo-hint">TAP TO OPEN ✨</span>
+    </button>
+  </div><div class="hint">These are sample pictures — replace the three files in the images folder with your own photos.</div>
 </div></section>
 <section id="letter"><div class="wrap"><div class="section-head"><div class="kicker">From the heart</div><h2>A little love letter</h2></div>
   <article class="letter-card"><h3>My dearest Mayavi,</h3>
@@ -128,10 +157,34 @@ footer{color:#ad8997}.footer-heart{color:#e88da8}
 </div></section>
 <section id="secret"><div class="wrap"><div class="section-head"><div class="kicker">One last thing...</div><h2>There's more</h2><p>The sweetest part was saved for last.</p></div>
   <div class="final-card"><div class="lock" id="lock">♡</div><h3 id="finalTitle">A little secret for you</h3><p style="color:#e8cbd8;line-height:1.7">Tap below when you're ready to see your final surprise.</p><button class="btn" id="revealBtn" onclick="revealSurprise()">Reveal my surprise ♡</button>
-    <div class="reveal" id="revealText">If I could give you one thing, it would be the ability to see yourself through my eyes — then you would know just how extraordinary you are. Happy birthday, Mayavi. Here's to more laughter, more memories, and more beautiful chapters together. ❤️<br><br><span style="font-size:30px">I choose you. Today and every day.</span></div>
-  </div>
+  <div class="reveal" id="revealText">
+  Ente Mayavi.. ❤️
+
+  Happy Birthday! 🎂
+
+  Ennum ningal happy aayi irikka.. 
+  My love for you will never fade away. 
+  I wish you would stay by my side forever...
+
+  Happy birthday, Mayavi. Here's to more laughter, 
+  more memories, and more beautiful chapters together. ❤️
+
+  <br><br>
+
+  <span style="font-size:30px">
+    I choose you. Today and every day. ❤️
+  </span>
+</div>
 </div></section>
 </main>
+
+<div class="memory-modal" id="memoryModal" role="dialog" aria-modal="true" aria-label="Memory photo" onclick="if(event.target===this)closeMemory()">
+  <div class="memory-modal-card">
+    <button class="memory-close" type="button" onclick="closeMemory()" aria-label="Close photo">×</button>
+    <img id="memoryModalImage" src="images/birthday-surprise.png" alt="A special birthday surprise illustration">
+    <div class="memory-modal-caption" id="memoryModalCaption">A little memory ♡</div>
+  </div>
+</div>
 <footer><div class="footer-heart">♡</div><p>MADE WITH LOVE & BEAR HUGS, JUST FOR MAYAVI</p><p style="letter-spacing:0;text-transform:none;font:italic 14px Georgia,serif">Some people make the world feel like a softer place.</p></footer>
 <button class="music-toggle" id="musicBtn" onclick="toggleMusic()"><span>♫</span> Play a little music</button>
 <script>
@@ -140,10 +193,41 @@ function floatHearts(count=22){const symbols=['♡','✦','♥','✧'];for(let i
 function blowCandle(){document.getElementById('flame').classList.add('out');document.getElementById('cakeMessage').textContent='Your wish is on its way to the stars. ✨';document.getElementById('blowBtn').textContent='Wish made! ♡';floatHearts(35)}
 function relight(){document.getElementById('flame').classList.remove('out');document.getElementById('cakeMessage').textContent='A fresh little flame for another wish ✨';document.getElementById('blowBtn').textContent='Blow out the candle ✨'}
 function revealSurprise(){document.getElementById('revealText').classList.add('show');document.getElementById('lock').textContent='💗';document.getElementById('finalTitle').textContent='You are my favourite person.';document.getElementById('revealBtn').style.display='none';floatHearts(50)}
-// A tiny original melody generated locally with Web Audio; no external track or download required.
-let audioCtx=null,playing=false,melodyTimer=null,noteIndex=0;
-const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,783.99,659.25,587.33,523.25,392];
-function playNote(freq){if(!audioCtx)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.065,audioCtx.currentTime+.04);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.48);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.5)}
-function toggleMusic(){const btn=document.getElementById('musicBtn');if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();if(playing){clearInterval(melodyTimer);playing=false;btn.innerHTML='<span>♫</span> Play a little music'}else{playing=true;btn.innerHTML='<span>♫</span> Pause music';playNote(notes[noteIndex%notes.length]);noteIndex++;melodyTimer=setInterval(()=>{if(playing){playNote(notes[noteIndex%notes.length]);noteIndex++}},520)}}
+// Local birthday music: place your MP3 at assets/music/birthday-song.mp3
+const birthdayAudio = new Audio('assets/music/birthday-song.mp3');
+birthdayAudio.loop = true;
+birthdayAudio.volume = 0.55;
+async function toggleMusic(){
+  const btn=document.getElementById('musicBtn');
+  if(birthdayAudio.paused){
+    try{
+      await birthdayAudio.play();
+      btn.innerHTML='<span>♫</span> Pause music';
+    }catch(error){
+      btn.innerHTML='<span>♫</span> Add your song';
+      alert('Add your music file as assets/music/birthday-song.mp3, then refresh the page.');
+    }
+  }else{
+    birthdayAudio.pause();
+    btn.innerHTML='<span>♫</span> Play a little music';
+  }
+}
+
+const surpriseFiles=['images/surprise-1.webp','images/surprise-2.webp','images/surprise-3.webp'];
+const surpriseCaptions=['A sweet little kiss ♡','Vitamin K, H, L — hugs, kisses and love!','My favourite place is inside your hug ♥'];
+function openMemory(index){
+  const image=document.getElementById('memoryModalImage');
+  image.src=surpriseFiles[index];
+  image.alt=surpriseCaptions[index];
+  document.getElementById('memoryModalCaption').textContent=surpriseCaptions[index];
+  document.getElementById('memoryModal').classList.add('open');
+  document.body.style.overflow='hidden';
+  floatHearts(24);
+}
+function closeMemory(){
+  document.getElementById('memoryModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMemory()});
 </script>
 </body></html>

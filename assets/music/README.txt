@@ -1,0 +1,1 @@
+BIRTHDAY MUSIC\n\nCopy your own MP3 music file into this folder and name it exactly:\nbirthday-song.mp3\n\nThe website is already set up to play: assets/music/birthday-song.mp3\nNo audio file was included with the website upload, so add your chosen song here.\n
